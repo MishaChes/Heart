@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080809">
+<title>Heart / Infinity — Misha Ches</title>
+<style>
+:root{color-scheme:dark;--bg:#080809;--line:#252226;--muted:#77747b;--red:#ff674d;--white:#f3f0ed;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html,body{min-height:100%;margin:0}body{background:var(--bg);color:var(--white);font-family:var(--mono);font-size:12px;overflow-x:hidden}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--red);outline-offset:4px}button:disabled{opacity:.4;cursor:default}
+.page{max-width:1040px;margin:auto;padding:26px 24px 20px;min-height:100svh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 17px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.03em}.brand-mark{font-size:23px;line-height:1;color:var(--red);text-shadow:0 0 14px #ff5e46}.brand small{display:block;color:var(--muted);font-size:9px;font-weight:400;letter-spacing:.16em;margin-top:4px;text-transform:uppercase}.actions{display:flex;align-items:center;gap:7px}.action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:35px;padding:0 11px;border:1px solid var(--line);background:#101012;border-radius:5px;color:#bcb9be}.action:hover{border-color:#6d4743;color:#fff}.action svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.action span{white-space:nowrap}
+.stage{isolation:isolate;position:relative;display:flex;align-items:center;justify-content:center;flex:1;min-height:310px;max-height:690px;overflow:hidden;padding:10px 0 0;aspect-ratio:760/555}
+.stage:before{position:absolute;content:"";inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#3e0e0b30,transparent 55%)}canvas{display:block;width:100%;height:100%;object-fit:contain;max-width:880px;max-height:100%}
+.corner{position:absolute;top:16px;right:4px;color:#a65e55;display:flex;gap:7px;align-items:center;font-size:11px;letter-spacing:.04em}.dot{height:6px;width:6px;background:var(--red);box-shadow:0 0 9px var(--red);border-radius:50%;display:inline-block}.corner.paused .dot{background:#6e6868;box-shadow:none}
+.stats{display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--muted);font-size:10px;padding:3px 0 13px;line-height:1.65}.stats strong{color:#e0d9d5;font-weight:400}.stat-left{display:flex;flex-wrap:wrap;gap:7px 16px}.phase{color:var(--red)!important;text-transform:uppercase}.terminal{border:1px solid var(--line);border-radius:8px;background:#0b0b0d;overflow:hidden;min-height:155px}.terminal-header{height:39px;display:flex;justify-content:space-between;align-items:center;padding:0 13px;border-bottom:1px solid var(--line);color:#b5aeb4;gap:12px}.file-label{display:flex;align-items:center;gap:9px}.file-icon{color:var(--red);font-weight:bold}.term-right{display:flex;align-items:center;color:#6b666d;font-size:10px;gap:8px}.term-right b{font-weight:400;color:#a5a0a6}.code{height:176px;overflow:hidden;position:relative;font-size:11px;line-height:19px;padding:6px 0;tab-size:2}.source{position:absolute;width:100%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.line{display:flex;white-space:pre;height:19px;color:#b1aab0;padding:0 13px 0 0}.line .n{flex:0 0 45px;text-align:right;padding-right:12px;color:#4d4851;user-select:none}.line.active{background:linear-gradient(90deg,#4c1918,#281111 75%,#1c1010);box-shadow:inset 2px 0 var(--red);color:#ffe4dc}.line.active .n{color:#e18a7b}.line.active .code-text:after{content:"";display:inline-block;width:5px;height:12px;background:var(--red);margin-left:2px;vertical-align:-2px;animation:blink 1s step-end infinite}.keyword{color:#e58ba1}.number{color:#e9ad79}.comment{color:#605b64}.str{color:#b4c4aa}.line.active .comment{color:#aa7770}.code:after{content:"";position:absolute;pointer-events:none;inset:0;background:linear-gradient(#0b0b0d88,transparent 16%,transparent 82%,#0b0b0ddd)}
+footer{padding:13px 0 0;color:#66626a;display:flex;justify-content:space-between;gap:12px;line-height:1.5;font-size:10px}footer a{color:#aaa4ac;text-decoration:none}footer a:hover{color:var(--red)}.kbd{color:#aaa4ac}.hidden{display:none!important}@keyframes blink{50%{opacity:0}}
+@media(min-width:1050px){.page{max-width:1020px}.stage{aspect-ratio:760/515}}
+@media(max-width:600px){.page{padding:16px 13px 16px;max-width:100%}header{padding-bottom:12px}.brand-mark{font-size:22px}.brand{font-size:11px;gap:7px}.brand small{font-size:8px}.actions{gap:5px}.action{padding:0 8px;min-height:33px}.action span{display:none}.stage{min-height:290px;aspect-ratio:760/755;max-height:60svh}.corner{font-size:9px;top:12px}.stats{gap:7px;padding-bottom:10px;font-size:9px}.stat-left{gap:2px 10px}.code{height:160px;font-size:10px;line-height:18px}.line{height:19px}.line .n{flex-basis:33px;padding-right:8px}.terminal-header{padding:0 9px;font-size:10px}.term-right{font-size:9px}footer{font-size:9px}.hint{display:none}}
+@media(prefers-reduced-motion:reduce){.source{transition:none}.line.active .code-text:after{animation:none}}
+</style>
+</head>
+<body>
+<main class="page">
+<header>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">∞</span><div>HEART / INFINITY<small>Misha Ches</small></div></div>
+  <div class="actions">
+    <button class="action" id="replay" aria-label="Начать заново" title="Начать заново (R)"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.8 6.5M3 4v7h7"/></svg><span>Заново</span></button>
+    <button class="action" id="pause" aria-label="Пауза" title="Пауза (пробел)"><svg id="pauseIcon" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg><span id="pauseText">Пауза</span></button>
+    <button class="action" id="fullscreen" aria-label="Полноэкранный режим" title="Полноэкранный режим"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg></button>
+  </div>
+</header>
+<section class="stage" aria-label="Анимированное ASCII-сердце со знаком бесконечности">
+  <canvas id="art" width="760" height="555" role="img" aria-label="Светящееся красное сердце и белый символ бесконечности из текстовых символов"></canvas>
+  <div class="corner" id="clockBox"><i class="dot"></i><span id="clock">00.00s</span></div>
+</section>
+<div class="stats">
+  <div class="stat-left"><span>heart <strong id="heartStat">0%</strong></span><span>infinity <strong id="infStat">0%</strong></span><span>glyphs <strong id="glyphCount">0</strong></span><span>scene <strong class="phase" id="phase">spark</strong></span></div>
+  <span id="bpm">72 BPM</span>
+</div>
+<section class="terminal" aria-label="Иллюстрация программного кода">
+  <div class="terminal-header"><div class="file-label"><span class="file-icon">JS</span><span>heart.js</span></div><div class="term-right"><span id="runStatus">running</span><span>·</span><b id="fps">60 fps</b></div></div>
+  <div class="code"><div class="source" id="source"></div></div>
+</section>
+<footer><span>Made with code by Misha Ches</span><span class="hint"><span class="kbd">SPACE</span> pause &nbsp; <span class="kbd">R</span> replay</span><span>∞</span></footer>
+</main>
+<script>
+"use strict";
+const W=760,H=555,OX=380,OY=250,TAU=Math.PI*2,STEPX=8.2,STEPY=12.2;
+const canvas=document.querySelector("#art"), ctx=canvas.getContext("2d",{alpha:false});
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+function hash(x){let v=Math.sin(x*78.233+19.19)*43758.5453;return v-Math.floor(v)}
+function heart(a){return {x:OX+15.2*16*Math.sin(a)**3,y:OY-15.2*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))}}
+function infinity(a){let d=1+Math.sin(a)**2;return {x:OX+344*Math.cos(a)/d,y:OY+285*Math.sin(a)*Math.cos(a)/d}}
+const curve=(fn,n=720)=>Array.from({length:n},(_,i)=>({...fn(i/n*TAU),p:i/n}));
+const hp=curve(heart), ip=curve(infinity);
+function inside(x,y,poly){let yes=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if((a.y>y)!=(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)yes=!yes}return yes}
+function nearest(x,y,poly){let d=Infinity,p=0;for(const q of poly){let v=(x-q.x)**2+(y-q.y)**2;if(v<d){d=v;p=q.p}}return [Math.sqrt(d),p]}
+const glyphs=" .:-+=*ox%#@&8M";
+const grid=[];
+for(let y=6;y<H;y+=STEPY)for(let x=5;x<W;x+=STEPX){
+ const [hd,hp0]=nearest(x,y,hp),[id,ip0]=nearest(x,y,ip);
+ const inHeart=inside(x,y,hp);
+ 
+ grid.push({x,y,hd,id,inHeart,hProgress:2*Math.abs(hp0-.5), iProgress:2*Math.min(Math.abs(ip0-.25),Math.abs(ip0-.75)), ip:ip0, n:hash(x+y*13),p:hash(y+x*7)});
+}
+// Two branches of the infinity curve start at the crossing.
+grid.forEach(g=>{g.iProgress=clamp(g.iProgress*2);});
+const DPR=Math.min(2,window.devicePixelRatio||1);
+canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+const palettes={red:["#431410","#8c2a20","#c93d2b","#f8543c","#ff785c","#ffb298"],white:["#494342","#827b79","#bfbbb8","#e6e0dc","#fff7f0","#ffffff"]};
+const sprites={};const size=34;
+for(const [kind,cols] of Object.entries(palettes)){
+ sprites[kind]=[];
+ for(let level=0;level<cols.length;level++){
+  sprites[kind][level]=[];
+  for(let k=0;k<glyphs.length;k++){
+   const c=document.createElement("canvas");c.width=size*DPR;c.height=size*DPR;const ct=c.getContext("2d");ct.scale(DPR,DPR);
+   ct.font="bold 11px monospace";ct.textAlign="center";ct.textBaseline="middle";
+   ct.fillStyle=cols[level];ct.shadowColor=kind==="red"?"#ff3925":"#fff1e6";ct.shadowBlur=level<2?2:level<4?6:11;
+   ct.fillText(glyphs[k],size/2,size/2);ct.shadowBlur=0;ct.fillText(glyphs[k],size/2,size/2);
+   sprites[kind][level][k]=c;
+  }
+ }
+}
+function drawGlyph(g,kind,lum,index,scale=1){
+ if(lum<.04)return false;
+ const level=Math.min(5,Math.max(0,Math.floor(lum*5.99)));
+ const k=index===undefined?Math.max(1,Math.min(glyphs.length-1,Math.floor(lum*(glyphs.length-1)))):index;
+ const s=sprites[kind][level][k];ctx.globalAlpha=clamp(.45+lum*.8);
+ const x=OX+(g.x-OX)*scale,y=OY+(g.y-OY)*scale;
+ ctx.drawImage(s,x-size/2,y-size/2,size,size);return true;
+}
+const stars=Array.from({length:150},(_,i)=>({x:hash(i*9)*W,y:hash(i*9+1)*H,phase:hash(i*9+2)*TAU,r:hash(i*9+3)}));
+function circular(a,b){let d=Math.abs(a-b)%1;return Math.min(d,1-d)}
+let start=performance.now(),held=0,paused=false,count=0,frameNo=0,fpsTime=start,activeLine=-1,lastUI=0;
+const lines=[
+'// A little signal that never ends.',
+'const BPM = 72;',
+'const TAU = Math.PI * 2;',
+'const time = () => performance.now();',
+'',
+'function heart(a) {',
+'  const s = Math.sin(a);',
+'  const x = 16 * s ** 3;',
+'  const y = 13 * Math.cos(a)',
+'    - 5 * Math.cos(2 * a)',
+'    - 2 * Math.cos(3 * a)',
+'    - Math.cos(4 * a);',
+'  return [x, -y];',
+'}',
+'',
+'function infinity(a) {',
+'  const d = 1 + Math.sin(a) ** 2;',
+'  const x = Math.cos(a) / d;',
+'  const y = Math.sin(a) * x;',
+'  return [x, y];',
+'}',
+'',
+'function reveal(t) {',
+'  const progress = smooth(t / 3.6);',
+'  return traceCurve(progress);',
+'}',
+'',
+'function fill(t, cell) {',
+'  const level = smooth((t - 3.5) / 3.8);',
+'  const wave = Math.sin(cell.x * .03 + t * 3);',
+'  return cell.inside && cell.y > level + wave;',
+'}',
+'',
+'function heartbeat(t) {',
+'  const phase = (t * BPM / 60) % 1;',
+'  const first = Math.exp(-phase * 18);',
+'  const second = Math.exp(-((phase - .23) ** 2) * 220);',
+'  return first + second * .35;',
+'}',
+'',
+'function render(t) {',
+'  const beat = heartbeat(t);',
+'  const ring = (t * 1.2) % 1;',
+'  paintScarlet(beat, ring);',
+'  paintInfinity(t);',
+'  scatterEmbers(t);',
+'  requestAnimationFrame(render);',
+'}',
+'',
+'// Keep the signal alive.',
+'requestAnimationFrame(render);'];
+const source=$("source");
+function escapeHTML(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function syntax(s){if(s.trim().startsWith("//"))return '<span class="comment">'+escapeHTML(s)+'</span>';return escapeHTML(s).replace(/\b(const|let|function|return|new|true|false)\b|\b(\d+(?:\.\d+)?)\b/g,(m,k,n)=>'<span class="'+(k?'keyword':'number')+'">'+m+'</span>')}
+source.innerHTML=lines.map((l,i)=>'<div class="line"><span class="n">'+String(i+1).padStart(2,'0')+'</span><span class="code-text">'+syntax(l)+'</span></div>').join("");
+function updateCode(t){
+ let line=t<3.5?5+Math.floor(t*4):t<7.4?22+Math.floor((t-3.5)*2):t<9?33:39+Math.floor((t-9)*1.25)%8;
+ if(line===activeLine)return; if(activeLine>=0)source.children[activeLine].classList.remove("active");
+ activeLine=line;source.children[line].classList.add("active");source.style.transform="translateY("+(-19*Math.max(0,Math.min(lines.length-8,line-3)))+"px)";
+}
+function paint(t){
+ ctx.globalAlpha=1;ctx.fillStyle="#080809";ctx.fillRect(0,0,W,H);
+ let grad=ctx.createRadialGradient(OX,OY,5,OX,OY,285);grad.addColorStop(0,"#230c0c");grad.addColorStop(1,"#080809");ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ for(const p of stars){let a=.12+.18*Math.sin(t*.75+p.phase);ctx.globalAlpha=Math.max(.025,a)*p.r;ctx.fillStyle=p.r>.8?"#b9a4a0":"#8e413a";ctx.fillRect(p.x,p.y,1+p.r,1+p.r)}
+ ctx.globalAlpha=1;
+ const reveal=smooth(t/3.6), fill=smooth((t-3.6)/3.7);
+ const pulsePhase=((t-7.3)*1.2%1+1)%1;
+ const beat=t>7.3?Math.exp(-pulsePhase*19)+.38*Math.exp(-((pulsePhase-.23)**2)*240):0;
+ const scale=1+beat*.035;
+ const scan=(t*.29)%1;let visible=0;
+ for(const g of grid){
+  let red=0,white=0,redIndex,whiteIndex;
+  if(g.hd<8.3&&g.hProgress<=reveal+.012){
+   let head=Math.exp(-Math.abs(g.hProgress-reveal)*28)*(1-smooth((t-3.4)/.7));
+   red=(.68+.18*g.n+.19*head)*(1-.28*g.hd/8.3);
+   redIndex=11+Math.floor(g.n*4);
+  }
+  if(g.inHeart&&fill>0){
+   const frontier=OY+260-(435*fill)+9*Math.sin(g.x*.035+t*4)*(1-fill);
+   if(g.y>frontier){
+    const shine=Math.exp(-((g.x-280)**2/8000+(g.y-180)**2/6500));
+    const wave=.5+.5*Math.sin(g.x*.037+g.y*.042-t*2);
+    let l=.22+.21*g.n+.14*shine+.09*wave+.14*beat;
+    if(g.y-frontier<12&&fill<.99)l+=.22;
+    if(l>red){red=l;redIndex=Math.max(1,Math.min(12,Math.floor(l*13+g.p*3)));}
+   }
+  }
+  if(g.id<8.5&&g.iProgress<=reveal+.014){
+   let head=Math.exp(-Math.abs(g.iProgress-reveal)*36)*(1-smooth((t-3.4)/.8));
+   let spark=Math.max(Math.exp(-circular(g.ip,scan)*65),Math.exp(-circular(g.ip,scan+.5)*65));
+   white=.78+.15*g.n+.30*head+.2*spark*smooth((t-3.6)/1);
+   white*=1-.35*g.id/8.5;whiteIndex=10+Math.floor(g.p*5);
+  }
+  if(t>7.3&&!g.inHeart&&g.hd>12){
+   let ring=0;
+   for(let k=0;k<3;k++){let age=((t-7.3)*1.2-k*.37)%1.9;if(age<0)age+=1.9;let rad=age*55;ring=Math.max(ring,Math.exp(-((g.hd-rad)**2)/32)*Math.max(0,1-age/1.9));}
+   if(g.n>.38)red=Math.max(red,ring*.25);
+   if(red>0&&redIndex===undefined)redIndex=1+Math.floor(g.n*3);
+  }
+  if(white>.14){if(drawGlyph(g,"white",clamp(white),whiteIndex,scale))visible++}
+  else if(red>.04){if(drawGlyph(g,"red",clamp(red),redIndex,scale))visible++}
+ }
+ // Original procedural comets trace both curves during the reveal.
+ if(t<3.65){
+  for(const [fn,color,a] of [[heart,"#ff764e",Math.PI*(1-reveal)],[heart,"#ff764e",Math.PI*(1+reveal)],[infinity,"#fff3ed",Math.PI/2+Math.PI/2*reveal],[infinity,"#fff3ed",Math.PI/2-Math.PI/2*reveal],[infinity,"#fff3ed",Math.PI*1.5+Math.PI/2*reveal],[infinity,"#fff3ed",Math.PI*1.5-Math.PI/2*reveal]]){
+   let p=fn(a);ctx.globalAlpha=.76;let g=ctx.createRadialGradient(p.x,p.y,1,p.x,p.y,17);g.addColorStop(0,color);g.addColorStop(.18,color+"a8");g.addColorStop(1,color+"00");ctx.fillStyle=g;ctx.fillRect(p.x-17,p.y-17,34,34);
+  }
+ }
+ if(t>7.3){
+  for(let i=0;i<58;i++){
+   let age=((t*.46+hash(i+900))%1),p=heart(hash(i+200)*TAU),angle=hash(i+500)*TAU;
+   let x=p.x+Math.cos(angle)*age*48,y=p.y+Math.sin(angle)*age*48;
+   ctx.globalAlpha=(1-age)*.42*hash(i+77);ctx.fillStyle=i%5===0?"#fff3e8":"#ff654b";ctx.fillRect(x,y,1.2,1.2);
+  }
+ }
+ ctx.globalAlpha=1; count=visible;return {reveal,fill};
+}
+function ui(t,r,now){
+ $("clock").textContent=t.toFixed(2).padStart(5,"0")+"s";$("heartStat").textContent=Math.round(r.reveal*100)+"%";$("infStat").textContent=Math.round(r.reveal*100)+"%";$("glyphCount").textContent=count.toLocaleString("en-US");$("phase").textContent=t<3.6?"trace":t<7.3?"fill":"pulse";updateCode(t);
+ if(now-fpsTime>=750){$("fps").textContent=Math.round(frameNo*1000/(now-fpsTime))+" fps";fpsTime=now;frameNo=0}
+}
+function tick(now){
+ if(!paused){let t=Math.max(0,(now-start)/1000);const r=paint(t);frameNo++;if(now-lastUI>85){ui(t,r,now);lastUI=now}}
+ requestAnimationFrame(tick);
+}
+function setPaused(value){if(value===paused)return;if(value){held=performance.now()-start;paused=true}else{start=performance.now()-held;fpsTime=performance.now();frameNo=0;paused=false}
+ $("pauseText").textContent=paused?"Продолжить":"Пауза";$("pause").setAttribute("aria-label",paused?"Продолжить":"Пауза");$("pauseIcon").innerHTML=paused?'<path d="M8 5l12 7-12 7z"/>':'<path d="M9 5v14M15 5v14"/>';$("runStatus").textContent=paused?"paused":"running";$("clockBox").classList.toggle("paused",paused);
+}
+function replay(){setPaused(false);start=performance.now();fpsTime=start;frameNo=0;lastUI=0;}
+$("pause").onclick=()=>setPaused(!paused);$("replay").onclick=replay;
+if(!document.fullscreenEnabled){$("fullscreen").classList.add("hidden")}else{$("fullscreen").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){console.warn(e)}}}
+document.addEventListener("keydown",e=>{if(e.target.tagName==="BUTTON")return;if(e.code==="Space"){e.preventDefault();setPaused(!paused)}else if(e.code==="KeyR")replay()});
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){start=performance.now()-8500;paint(8.5);ui(8.5,{reveal:1,fill:1},performance.now());setPaused(true)}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
